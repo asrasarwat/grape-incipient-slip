@@ -1,0 +1,43 @@
+trial,label,obj,berry,cat
+trial_20261201_155844,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_160000,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_160412,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_160535,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_160706,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_161040,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_161131,NOLABEL,grape_rg,R30,force reading > 5 N
+trial_20261201_161840,NOLABEL,grape_rg,R30,force reading > 5 N
+trial_20261201_161942,NOLABEL,grape_rg,R30,force reading > 5 N
+trial_20261201_162100,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_162201,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_162445,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_163153,NOLABEL,grape_rg,R30,force reading > 5 N
+trial_20261201_163520,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_163951,NOLABEL,grape_rg,R30,contact off sensor centre
+trial_20261201_164957,R30,grape_rg,R30_r2,contact off sensor centre
+trial_20261201_165448,R30,grape_rg,R30_r4,contact off sensor centre
+trial_20261201_165825,R30,grape_rg,R30_r5,stopped / no QC record
+trial_20261201_170034,R30,grape_rg,R30_r5,contact off sensor centre
+trial_20261201_170355,R30,grape_rg,R30_r6,contact off sensor centre
+trial_20261201_170958,R30,grape_rg,R30_r8,contact off sensor centre
+trial_20261201_171325,R30,grape_rg,R30_r9,contact off sensor centre
+trial_20261201_171601,R30,grape_rg,R30b_r1,contact off sensor centre
+trial_20261201_171628,R30,grape_rg,R30b_r1,contact off sensor centre
+trial_20261201_171829,R30,grape_rg,R30b_r2,stopped / no QC record
+trial_20261202_153217,R30,grape_rg,R30b_r1,contact off sensor centre
+trial_20261202_154016,R30,grape_rg,R30b_r4,contact off sensor centre
+trial_20261202_155215,R24,grape_rg,R24_r1,contact off sensor centre
+trial_20261202_155621,R24,grape_rg,R24_r3,force reading > 5 N
+trial_20261202_155719,R24,grape_rg,R24_r4,contact off sensor centre
+trial_20261202_155915,R24,grape_rg,R24_r3,contact off sensor centre
+trial_20261202_155958,R24,grape_rg,R24_r4,contact off sensor centre
+trial_20261202_160047,R24,grape_rg,R24_r5,contact off sensor centre
+trial_20261202_162433,R24,grape_rg,R24_r9,contact off sensor centre
+trial_20261202_163209,R28,grape_rg,R28_r1,contact off sensor centre
+trial_20261202_165237,R28,grape_rg,R28_r3,stopped / no QC record
+trial_20261202_165849,R28,grape_rg,R28_r4,force reading > 5 N
+trial_20261202_170021,R28,grape_rg,R28_r5,contact off sensor centre
+trial_20261202_170720,R28,grape_rg,R28_r8,stopped / no QC record
+trial_20261202_171820,R28,grape_rg,R28_r9,force reading > 5 N
+trial_20261202_171941,R28,grape_rg,R28_r9,contact off sensor centre
+trial_20261202_173407,R28,grape_rg,R28_r15,contact off sensor centre
