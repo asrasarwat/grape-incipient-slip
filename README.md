@@ -45,12 +45,25 @@ These scripts read the raw trials (`taxels.npz` per trial). The data path of eac
 | `analysis/rg_check.py` | `rg_check.csv`: closed-loop alarm recomputed from the stored marker fields | V-H |
 | `analysis/regrasp.py`, `regrasp_offline.py`, `fig_regrasp_example.py` | closed-loop results, Figs. 9-10 | V-H |
 | `analysis/fig_stick_map_v2.py` | Fig. 3 | V-A |
+| `analysis/press_analysis.py` | `press_trials.csv`, `press_summary.txt`: press trials at a fixed grip pose and no-press controls | VI-D, Supp. S-VII, Table S8 |
+| `analysis/fig_press.py` | Fig. S1 (force and stick fraction in three press trials and one control) | Supp. S-VII |
 
 The scripts read and write their CSV files in the working directory, and `review_variants.py` holds the core functions (`finger`, `smin`, `alarm`) that the others load. Run them from one folder that holds both:
 ```bash
 mkdir work && cp analysis/*.py camera/*.py results/*.csv work/ && cd work
 python3 review_analysis.py   # then review_variants.py, review3.py, review4.py, rg_check.py
 ```
+
+## Press test at a fixed grip pose (supplementary Section S-VII)
+After the grasp, the finger joints are held at a fixed pose; at the cue an operator presses the top of the grape downwards by hand with a cotton-tipped stick until it falls (`--mode pull`, trials P00-P10). In no-press controls nobody touches the grape (`--mode nopull`, N01-N03). `results/press_trials.csv` holds the per-trial results; to recompute them from the raw trials, pass the trial folders' parent directories:
+```bash
+cd analysis
+python3 press_analysis.py /path/to/grape_press [/another/path/grape_press]
+python3 fig_press.py <P01 folder> <P02 folder> <P06 folder> <N02 folder>
+```
+Trial `20261209_143305` was recorded with berry ID P01 but is the pilot trial P00 in the paper.
+
+`press_analysis.py` uses the same stick fraction and alarm rule as the release analysis (fixed 24-frame reference, *k* = 3 and 5, 5-s baseline before the cue, 0.25 s persistence) and reports, per trial, press onset, alarm, drop (from the fingertip force), force at the alarm, the grip-force rule, data gaps and holding false alarms.
 
 ## Running trials
 Xense scripts run with the Python bundled with the Xense GUI (`/usr/share/bin/xensegui/bin/python3`).
@@ -60,11 +73,14 @@ python3 robot/grape_pose_hold.py          # pinch test: p = pinch, o = open, q =
 robot/grape_trial.sh G25c 25              # controlled-release trial (grape ID, diameter in mm)
 robot/rg_loop.sh 2.5 G28 28 10            # closed-loop regrasp: force (N), grape ID, diameter (mm), trials
 robot/pp_trial.sh S G28 28 medium         # arm pick-and-place
+robot/run_press_trial.sh P11 28.0 pull   /data/root   # press trial (operator presses at the cue)
+robot/run_press_trial.sh N04 28.0 nopull /data/root   # no-press control
 ```
-Release trials are recorded by `unified_grasp_capture_v6_32.py`, regrasp and pick-and-place trials by `unified_grasp_capture_v6_33.py`; `check_trial.py` checks each recorded trial.
+`run_press_trial.sh` checks free disk space and waits for pending disk writes (`sync`) before each trial; waiting for the writes removed the tactile data gaps seen in early press trials.
+Release and press trials are recorded by `unified_grasp_capture_v6_32.py`, regrasp and pick-and-place trials by `unified_grasp_capture_v6_33.py`; `check_trial.py` checks each recorded trial.
 
 ## Data
-The raw recordings (about 155 GB of tactile and camera data for the release trials and 0.8 GB for the closed-loop trials) are not in this repository. They are available from the authors on request and will be deposited in a public archive after publication.
+The raw recordings (about 155 GB of tactile and camera data for the release trials, 0.8 GB for the closed-loop trials and about 40 GB for the press trials and controls) are not in this repository. They are available from the authors on request and will be deposited in a public archive after publication.
 
 ## Citation
 ```bibtex
